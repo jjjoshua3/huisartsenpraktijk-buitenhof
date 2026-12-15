@@ -1,0 +1,9 @@
+# Netlify pakt deze instellingen zelf op als je de GitHub-repo koppelt.
+# Publish-map is dist. De serverfunctie komt in .netlify/functions-internal.
+[build]
+  command = "npm run build:netlify"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY = "true"
