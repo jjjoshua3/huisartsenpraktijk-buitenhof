@@ -21,7 +21,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 border-b-4 border-signal bg-paper text-ink">
+    <header className="sticky top-0 z-30 bg-paper text-ink">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 md:px-6">
         <Link
           to="/"
@@ -81,6 +81,12 @@ export function SiteHeader() {
             <span className="sr-only">{open ? "Sluit menu" : "Open menu"}</span>
           </button>
         </div>
+      </div>
+      <div className="flex h-1.5" aria-hidden="true">
+        <span className="flex-1 bg-mint" />
+        <span className="flex-1 bg-lime" />
+        <span className="flex-1 bg-oak-deep" />
+        <span className="w-16 bg-signal" />
       </div>
 
       {open ? (

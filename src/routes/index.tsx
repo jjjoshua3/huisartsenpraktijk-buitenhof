@@ -49,7 +49,7 @@ function Home() {
                 </Link>
                 <a
                   href={`tel:${practice.phoneTel}`}
-                  className="inline-flex min-h-12 items-center justify-center border-2 border-ink px-5 font-bold text-ink"
+                  className="inline-flex min-h-12 items-center justify-center bg-mint px-5 font-bold text-paper"
                 >
                   Bel {practice.phoneDisplay}
                 </a>
@@ -81,39 +81,42 @@ function Home() {
           <h2 id="helpen" className="max-w-3xl text-4xl font-bold md:text-5xl">
             Waar kunnen we u mee helpen?
           </h2>
-          <ul className="mt-10 grid gap-px bg-pine sm:grid-cols-2">
-            {patientActions.map((action) => (
-              <li key={action.id} className="bg-surface">
-                <Link to="/mijn-gezondheid" hash={action.id} className="block px-6 py-8 md:px-8">
-                  <span className="block text-2xl font-bold">{action.title}</span>
-                  <span className="mt-3 block max-w-md text-muted">{action.text}</span>
-                </Link>
-              </li>
-            ))}
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+            {patientActions.map((action, index) => {
+              const tone = ["bg-mint-soft", "bg-oak", "bg-lime", "bg-pine-soft"][index] ?? "bg-surface";
+              return (
+                <li key={action.id} className={tone}>
+                  <Link to="/mijn-gezondheid" hash={action.id} className="block px-6 py-8 md:px-8">
+                    <span className="block text-2xl font-bold">{action.title}</span>
+                    <span className="mt-3 block max-w-md text-ink">{action.text}</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>
 
-      <section className="border-y border-line" aria-label="Bereikbaarheid">
-        <Container className="grid gap-10 py-12 md:grid-cols-3 md:py-16">
-          <div>
+      <section aria-label="Bereikbaarheid">
+        <Container className="grid gap-3 py-12 md:grid-cols-3 md:py-16">
+          <div className="bg-mint px-6 py-8 text-paper">
             <h2 className="text-lg font-bold">Overdag</h2>
             <p className="mt-4 text-3xl font-bold">08:00 tot 17:00</p>
             <a className="mt-3 inline-flex text-2xl font-bold" href={`tel:${practice.phoneTel}`}>
               {practice.phoneDisplay}
             </a>
-            <p className="mt-2 text-muted">Werkdagen</p>
+            <p className="mt-2">Werkdagen</p>
           </div>
-          <div>
-            <h2 className="text-lg font-bold text-signal">Lunch</h2>
+          <div className="bg-oak px-6 py-8">
+            <h2 className="text-lg font-bold text-oak-deep">Lunch</h2>
             <p className="mt-4 text-3xl font-bold">12:00 tot 13:00</p>
             <p className="mt-3 max-w-xs">
               De deur is dicht. Voor spoed belt u de praktijk en volgt u het keuzemenu.
             </p>
           </div>
-          <div>
+          <div className="bg-pine px-6 py-8 text-paper">
             <h2 className="text-lg font-bold">Avond, nacht en weekend</h2>
-            <a className="mt-4 inline-flex text-3xl font-bold text-signal" href={`tel:${practice.hapPhoneTel}`}>
+            <a className="mt-4 inline-flex text-3xl font-bold text-lime" href={`tel:${practice.hapPhoneTel}`}>
               {practice.hapPhoneDisplay}
             </a>
             <p className="mt-3 max-w-xs">
@@ -123,7 +126,7 @@ function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="huisartsen">
+      <section className="bg-mint-soft" aria-labelledby="huisartsen">
         <Container className="py-14 md:py-20">
           <h2 id="huisartsen" className="text-4xl font-bold md:text-5xl">
             Uw huisartsen
@@ -142,7 +145,7 @@ function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-12 max-w-2xl border-t-4 border-pine pt-6">
+          <p className="mt-12 max-w-2xl border-t-4 border-oak-deep pt-6">
             Vanaf januari 2027 gaan Elleke Vervat en Alwine Kist samen verder als een
             associatie tot maatschap. De zorg blijft dezelfde.
           </p>

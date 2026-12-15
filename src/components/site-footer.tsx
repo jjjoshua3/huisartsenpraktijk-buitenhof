@@ -4,6 +4,12 @@ import { navItems, practice } from "@/content/practice";
 export function SiteFooter() {
   return (
     <footer className="bg-pine text-paper">
+      <div className="flex h-1.5" aria-hidden="true">
+        <span className="w-16 bg-signal" />
+        <span className="flex-1 bg-oak-deep" />
+        <span className="flex-1 bg-lime" />
+        <span className="flex-1 bg-mint" />
+      </div>
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 md:grid-cols-3 md:px-6">
         <div>
           <img src="/media/logo-wit.svg" alt="" className="h-8 w-auto" />
