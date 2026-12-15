@@ -24,12 +24,9 @@ export const Route = createFileRoute("/praktijk")({
 function PraktijkPage() {
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-4 border-pine">
         <Container className="py-10 md:py-14">
-          <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-            De praktijk
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl text-ink md:text-5xl">
+          <h1 className="max-w-3xl font-serif text-4xl text-ink md:text-5xl">
             Team, werkwijze en mededelingen
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-ink">
@@ -143,9 +140,7 @@ function PraktijkPage() {
           <div className="mt-8 border-t border-line">
             {news.map((item) => (
               <article key={item.id} id={item.id} className="scroll-mt-28 border-b border-line py-8">
-                <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-                  {item.when}
-                </p>
+                <p className="text-sm font-semibold text-muted">{item.when}</p>
                 <h3 className="mt-2 font-serif text-3xl text-ink">{item.title}</h3>
                 <p className="mt-3 max-w-2xl">{item.body}</p>
               </article>
@@ -194,11 +189,7 @@ function TeamBlock({
         {people.map((person) => (
           <li key={person.name}>
             {person.photo ? (
-              <img
-                src={person.photo}
-                alt=""
-                className="aspect-[3/4] w-full object-cover object-top"
-              />
+              <img src={person.photo} alt="" className="w-full bg-white" />
             ) : null}
             <p className={`${person.photo ? "mt-3" : ""} font-semibold text-ink`}>{person.name}</p>
             <p className="text-ink">{person.role}</p>

@@ -50,12 +50,9 @@ const measures = [
 function ZorgmailPage() {
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-4 border-pine">
         <Container className="py-10 md:py-14">
-          <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-            Vertrouwelijk
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl text-ink md:text-5xl">
+          <h1 className="max-w-3xl font-serif text-4xl text-ink md:text-5xl">
             Veilig berichten via het Zorgmailportaal
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-ink">

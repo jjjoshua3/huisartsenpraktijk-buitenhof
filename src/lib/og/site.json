@@ -1,4 +1,10 @@
 {
   "title": "Huisartsenpraktijk Buitenhof",
+  "short_name": "Buitenhof",
+  "description": "Huisartsenpraktijk aan de Niels Bohrplaats in Rotterdam. Overdag 010 421 40 77. Avond, nacht en weekend: huisartsenpost IJsselland, 010 279 92 62.",
+  "theme_color": "#16324a",
+  "background_color": "#f3efe6",
+  "icon": "/icons/icon-512.png",
+  "color": "16324a",
   "card": "custom"
 }

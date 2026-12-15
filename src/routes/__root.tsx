@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         content:
           "Huisartsenpraktijk Buitenhof in Rotterdam. Werkdagen 08:00 tot 17:00. Spoed, afspraak via MijnGezondheid.net en contact.",
       },
-      { name: "theme-color", content: "#16352d" },
+      { name: "theme-color", content: "#16324a" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -57,10 +57,7 @@ function RootComponent() {
 function NotFound() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-16 md:px-6 md:py-24">
-      <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-        Pagina niet gevonden
-      </p>
-      <h1 className="mt-3 font-serif text-4xl text-ink md:text-5xl">
+      <h1 className="font-serif text-4xl text-ink md:text-5xl">
         Deze pagina bestaat niet
       </h1>
       <p className="mt-4 max-w-xl text-ink">

@@ -21,21 +21,16 @@ export function HoursCard() {
 
   return (
     <aside className="border border-line bg-surface" aria-label="Openingstijden">
-      <div className="h-1 bg-pine" aria-hidden="true" />
+      <div className="h-1 bg-signal" aria-hidden="true" />
       <div className="p-6 md:p-7">
-        <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-          Vandaag
-        </p>
         {status ? (
-          <p
-            className={`mt-2 font-semibold ${status === "lunch" ? "text-signal" : "text-ink"}`}
-          >
+          <p className={`font-extrabold ${status === "lunch" ? "text-signal" : "text-ink"}`}>
             {statusCopy[status]}
           </p>
         ) : (
-          <p className="mt-2 text-muted">Gewone openingstijden</p>
+          <p className="font-extrabold">Openingstijden</p>
         )}
-        <p className="mt-3 font-serif text-4xl text-ink">{practice.hoursShort}</p>
+        <p className="mt-3 text-4xl font-extrabold text-ink">{practice.hoursShort}</p>
         <p className="mt-1 text-ink">{practice.hoursLabel}</p>
         <p className="mt-2 text-sm text-muted">
           Feestdagen kunnen afwijken.
@@ -58,6 +53,16 @@ export function HoursCard() {
           <br />
           {practice.postalCode} {practice.city}
         </p>
+        <div className="mt-5 border-t border-line pt-5">
+          <p className="font-extrabold">Avond, nacht en weekend</p>
+          <p className="mt-1 text-muted">
+            {practice.hapName}. Hier is de praktijk bij aangesloten.
+          </p>
+          <a className="mt-2 inline-flex text-2xl font-extrabold text-signal" href={`tel:${practice.hapPhoneTel}`}>
+            {practice.hapPhoneDisplay}
+          </a>
+          <p className="mt-1 text-muted">{practice.hapAddress}</p>
+        </div>
         <a
           href={practice.mapsUrl}
           className="mt-2 inline-flex min-h-11 items-center font-semibold text-pine underline decoration-pine underline-offset-4"

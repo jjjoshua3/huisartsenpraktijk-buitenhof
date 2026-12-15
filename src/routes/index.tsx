@@ -1,131 +1,92 @@
-import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Container } from "@/components/container";
 import { homeDoctors, patientActions, practice } from "@/content/practice";
-import { openingStatus, type OpeningStatus } from "@/lib/opening-status";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Huisartsenpraktijk Buitenhof",
-      "Welkom bij huisartsenpraktijk Buitenhof in Rotterdam. Open op werkdagen van 08:00 tot 17:00. Afspraak via MijnGezondheid.net. Bij spoed bellen.",
+      "Huisartsenpraktijk Buitenhof aan de Niels Bohrplaats in Rotterdam. Overdag 010 421 40 77. Avond, nacht en weekend: huisartsenpost IJsselland, 010 279 92 62.",
     ),
   component: Home,
 });
 
-const statusLabel: Record<OpeningStatus, string> = {
-  open: "Nu open",
-  lunch: "Lunchpauze, deur dicht",
-  closed: "Nu gesloten",
-};
-
 function Home() {
-  const [status, setStatus] = useState<OpeningStatus | null>(null);
-
-  useEffect(() => {
-    const update = () => setStatus(openingStatus(new Date()));
-    update();
-    const id = window.setInterval(update, 60_000);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <>
-      <section className="bg-ink">
+      <section>
         <img
           src="/media/praktijk.jpg"
-          alt="Wachtkamer van huisartsenpraktijk Buitenhof"
-          className="h-[46vh] min-h-72 w-full object-cover object-[center_60%] sm:h-[62vh] sm:min-h-[420px]"
+          alt="Wachtkamer van Huisartsenpraktijk Buitenhof"
+          className="h-[58vh] min-h-[280px] w-full object-cover object-center lg:h-[72vh]"
         />
-      </section>
-
-      <section className="border-b border-line">
-        <Container className="grid gap-10 py-10 md:grid-cols-12 md:gap-16 md:py-16">
-          <div className="md:col-span-7">
-            <h1 className="max-w-xl font-serif text-4xl text-ink md:text-5xl">
-              Welkom bij de praktijk
-            </h1>
-            <p className="mt-5 max-w-xl text-xl leading-relaxed">
-              Huisartsenpraktijk Buitenhof aan de Niels Bohrplaats in Rotterdam.
-              Voor een afspraak die kan wachten, gebruikt u MijnGezondheid.net
-              met DigiD. Bij spoed belt u ons.
-            </p>
-            <p className="mt-5 text-ink">
-              <span className="font-semibold">{practice.hoursLabel}.</span>{" "}
-              Tussen 12:00 en 13:00 uur is de deur dicht. Voor spoed blijft de
-              telefoon bereikbaar via het keuzemenu.
-              {status ? (
-                <span
-                  className={`mt-2 block font-semibold ${status === "lunch" ? "text-signal" : "text-pine"}`}
-                >
-                  {statusLabel[status]}
-                </span>
-              ) : null}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/mijn-gezondheid"
-                className="inline-flex min-h-12 items-center justify-center bg-pine px-5 font-semibold text-paper transition-colors duration-200 hover:bg-pine-deep"
-              >
-                Afspraak maken
-              </Link>
-              <a
-                href={`tel:${practice.phoneTel}`}
-                className="inline-flex min-h-12 items-center justify-center border-2 border-ink px-5 font-semibold text-ink"
-              >
-                Bel {practice.phoneDisplay}
-              </a>
+        <Container className="py-8 md:py-12">
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-lg text-muted">Rotterdam, Nesselande</p>
+              <h1 className="mt-2 max-w-xl text-4xl leading-none font-bold sm:text-5xl lg:text-6xl">
+                Huisartsenpraktijk
+                <br />
+                Buitenhof
+              </h1>
+              <p className="mt-5 max-w-lg text-xl leading-snug">
+                Twee teams, één lichte praktijk. U houdt uw eigen huisarts.
+              </p>
             </div>
-          </div>
-          <div className="md:col-span-5 md:border-l md:border-line md:pl-12">
-            <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-              Adres
-            </p>
-            <p className="mt-2 font-serif text-3xl text-ink">
-              {practice.street}
-              <br />
-              {practice.postalCode} {practice.city}
-            </p>
-            <a
-              href={practice.mapsUrl}
-              className="mt-3 inline-flex min-h-11 items-center font-semibold text-pine underline decoration-pine underline-offset-4"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Route plannen
-              <span className="sr-only"> (opent in een nieuw venster)</span>
-            </a>
-            <p className="mt-8 text-sm font-semibold tracking-wide text-pine uppercase">
-              Buiten openingstijden
-            </p>
-            <p className="mt-2">{practice.hapName}</p>
-            <a className="mt-1 inline-flex font-serif text-3xl text-ink" href={`tel:${practice.hapPhoneTel}`}>
-              {practice.hapPhoneDisplay}
-            </a>
-            <p className="mt-6">
-              <Link
-                to="/spoed"
-                className="font-semibold text-signal underline decoration-signal underline-offset-4"
-              >
-                Wat te doen bij spoed
-              </Link>
-            </p>
+            <div className="lg:col-span-5">
+              <p className="text-lg">
+                {practice.street}
+                <br />
+                {practice.postalCode} {practice.city}
+              </p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  to="/mijn-gezondheid"
+                  className="inline-flex min-h-12 items-center justify-center bg-pine px-5 font-bold text-paper"
+                >
+                  Afspraak maken
+                </Link>
+                <a
+                  href={`tel:${practice.phoneTel}`}
+                  className="inline-flex min-h-12 items-center justify-center border-2 border-ink px-5 font-bold text-ink"
+                >
+                  Bel {practice.phoneDisplay}
+                </a>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="border-b border-line" aria-labelledby="regelen">
-        <Container className="py-8 md:py-10">
-          <h2 id="regelen" className="sr-only">
-            Wat u zelf kunt regelen
+      <section className="grid lg:grid-cols-2" aria-label="De praktijk">
+        <figure>
+          <img
+            src="/media/praktijk-2.jpg"
+            alt="Houten balie van de praktijk"
+            className="h-72 w-full object-cover lg:h-full lg:min-h-[420px]"
+          />
+        </figure>
+        <figure>
+          <img
+            src="/media/praktijk-3.jpg"
+            alt="Spreekkamer met mintgroene muur, houten bureau en zwarte stoel"
+            className="h-72 w-full object-cover lg:h-full lg:min-h-[420px]"
+          />
+        </figure>
+      </section>
+
+      <section className="bg-paper" aria-labelledby="helpen">
+        <Container className="py-14 md:py-20">
+          <h2 id="helpen" className="max-w-3xl text-4xl font-bold md:text-5xl">
+            Waar kunnen we u mee helpen?
           </h2>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-px bg-pine sm:grid-cols-2">
             {patientActions.map((action) => (
-              <li key={action.id} className="border-t border-pine pt-4">
-                <Link to="/mijn-gezondheid" hash={action.id} className="group block">
-                  <span className="font-serif text-2xl text-ink group-hover:underline">{action.title}</span>
-                  <span className="mt-2 block text-muted">{action.text}</span>
+              <li key={action.id} className="bg-surface">
+                <Link to="/mijn-gezondheid" hash={action.id} className="block px-6 py-8 md:px-8">
+                  <span className="block text-2xl font-bold">{action.title}</span>
+                  <span className="mt-3 block max-w-md text-muted">{action.text}</span>
                 </Link>
               </li>
             ))}
@@ -133,68 +94,65 @@ function Home() {
         </Container>
       </section>
 
-      <section className="border-b border-line" aria-labelledby="huisartsen">
-        <Container className="py-12 md:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="huisartsen" className="font-serif text-3xl text-ink md:text-4xl">
-              De huisartsen
-            </h2>
-            <Link
-              to="/praktijk"
-              hash="team"
-              className="inline-flex min-h-11 items-center font-semibold text-pine underline decoration-pine underline-offset-4"
-            >
-              Het hele team
-            </Link>
+      <section className="border-y border-line" aria-label="Bereikbaarheid">
+        <Container className="grid gap-10 py-12 md:grid-cols-3 md:py-16">
+          <div>
+            <h2 className="text-lg font-bold">Overdag</h2>
+            <p className="mt-4 text-3xl font-bold">08:00 tot 17:00</p>
+            <a className="mt-3 inline-flex text-2xl font-bold" href={`tel:${practice.phoneTel}`}>
+              {practice.phoneDisplay}
+            </a>
+            <p className="mt-2 text-muted">Werkdagen</p>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+          <div>
+            <h2 className="text-lg font-bold text-signal">Lunch</h2>
+            <p className="mt-4 text-3xl font-bold">12:00 tot 13:00</p>
+            <p className="mt-3 max-w-xs">
+              De deur is dicht. Voor spoed belt u de praktijk en volgt u het keuzemenu.
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-bold">Avond, nacht en weekend</h2>
+            <a className="mt-4 inline-flex text-3xl font-bold text-signal" href={`tel:${practice.hapPhoneTel}`}>
+              {practice.hapPhoneDisplay}
+            </a>
+            <p className="mt-3 max-w-xs">
+              {practice.hapName}. Hier is de praktijk bij aangesloten. {practice.hapAddress}.
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="huisartsen">
+        <Container className="py-14 md:py-20">
+          <h2 id="huisartsen" className="text-4xl font-bold md:text-5xl">
+            Uw huisartsen
+          </h2>
+          <p className="mt-4 max-w-xl text-xl">
+            U houdt uw eigen arts. Praktijk Vervat en praktijk de Bont delen deze balie.
+          </p>
+          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {homeDoctors.map((person) => (
               <li key={person.name}>
                 <Link to="/praktijk" hash="team" className="block">
-                  {person.photo ? (
-                    <img
-                      src={person.photo}
-                      alt=""
-                      className="aspect-[3/4] w-full object-cover object-top"
-                    />
-                  ) : null}
-                  <span className="mt-3 block font-serif text-2xl text-ink">{person.name}</span>
-                  <span className="block text-muted">{person.role}</span>
+                  {person.photo ? <img src={person.photo} alt="" className="w-full bg-surface" /> : null}
+                  <span className="mt-4 block text-xl font-bold leading-tight">{person.name}</span>
+                  <span className="mt-1 block text-muted">{person.role}</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
-
-      <section aria-labelledby="maatschap">
-        <Container className="grid items-center gap-8 py-12 md:grid-cols-12 md:py-16">
-          <img
-            src="/media/team-banner.jpg"
-            alt="Groene deur van de praktijk"
-            className="aspect-[4/3] w-full object-cover md:col-span-5"
-          />
-          <div className="md:col-span-7">
-            <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-              Januari 2027
-            </p>
-            <h2 id="maatschap" className="mt-2 font-serif text-3xl text-ink md:text-4xl">
-              Vervat en Kist
-            </h2>
-            <p className="mt-4 max-w-xl">
-              Elleke Vervat en Alwine Kist werken al lang samen. Vanaf januari
-              2027 wordt die samenwerking een associatie tot maatschap. De naam
-              wordt Huisartsenpraktijk Vervat en Kist. Voor u blijft de zorg
-              hetzelfde.
-            </p>
-            <Link
-              to="/praktijk"
-              hash="mededelingen"
-              className="mt-5 inline-flex min-h-11 items-center font-semibold text-pine underline decoration-pine underline-offset-4"
-            >
-              Alle mededelingen
-            </Link>
-          </div>
+          <p className="mt-12 max-w-2xl border-t-4 border-pine pt-6">
+            Vanaf januari 2027 gaan Elleke Vervat en Alwine Kist samen verder als een
+            associatie tot maatschap. De zorg blijft dezelfde.
+          </p>
+          <Link
+            to="/praktijk"
+            hash="team"
+            className="mt-4 inline-flex min-h-11 items-center font-bold underline decoration-pine decoration-2 underline-offset-4"
+          >
+            Het hele team
+          </Link>
         </Container>
       </section>
     </>

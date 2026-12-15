@@ -17,12 +17,9 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-4 border-pine">
         <Container className="py-10 md:py-14">
-          <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-            Bereikbaarheid
-          </p>
-          <h1 className="mt-3 font-serif text-4xl text-ink md:text-5xl">Contact</h1>
+          <h1 className="font-serif text-4xl text-ink md:text-5xl">Contact</h1>
           <p className="mt-4 max-w-2xl text-xl text-ink">
             Voor een vraag die kan wachten. Bij spoed belt u, ook als de deur
             tijdens de lunch dicht is.

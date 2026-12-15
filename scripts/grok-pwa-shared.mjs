@@ -151,35 +151,51 @@ export function stripInstallParams(url) {
   return rest ? `${path}?${rest}` : path;
 }
 
-export function renderInstallPageHtml(template, { host, url } = {}) {
+export function renderInstallPageHtml(template, { host, url, name } = {}) {
+  const appName = String(name ?? "").trim() || appNameFromHost(host);
   return String(template)
-    .replaceAll("{{APP_NAME}}", escapeHtml(appNameFromHost(host)))
+    .replaceAll("{{APP_NAME}}", escapeHtml(appName))
     .replaceAll("{{APP_URL}}", escapeHtml(stripInstallParams(url)));
 }
 
-export function renderWebManifest(hostHeader) {
-  const name = appNameFromHost(hostHeader);
-  return JSON.stringify(
-    {
-      name,
-      short_name: name,
-      id: "/",
-      start_url: "/",
-      scope: "/",
-      display: "standalone",
-      background_color: "#000000",
-      theme_color: "#000000",
-      icons: [
-        {
-          src: "/__grok/icon-180.png",
-          sizes: "180x180",
-          type: "image/png",
-        },
-      ],
-    },
-    null,
-    2,
-  );
+function hexColor(value, fallback) {
+  const raw = String(value ?? "").trim();
+  const hex = raw.startsWith("#") ? raw : raw ? `#${raw}` : "";
+  return /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : fallback;
+}
+
+export function renderWebManifest(hostHeader, site = {}) {
+  const name = String(site.title ?? "").trim() || appNameFromHost(hostHeader);
+  const shortName = String(site.short_name ?? "").trim() || name;
+  const theme = hexColor(site.theme_color ?? site.color, "#000000");
+  const background = hexColor(site.background_color, theme);
+  const customIcon = Boolean(String(site.icon ?? "").trim());
+  const manifest = {
+    name,
+    short_name: shortName,
+    id: "/",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    background_color: background,
+    theme_color: theme,
+    lang: "nl",
+    icons: customIcon
+      ? [
+          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+        ]
+      : [
+          {
+            src: "/__grok/icon-180.png",
+            sizes: "180x180",
+            type: "image/png",
+          },
+        ],
+  };
+  const description = String(site.description ?? "").trim();
+  if (description) manifest.description = description;
+  return JSON.stringify(manifest, null, 2);
 }
 
 export function grokPwaHeadTags(appName = DEFAULT_APP_NAME) {

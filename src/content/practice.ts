@@ -19,7 +19,9 @@ export const practice = {
   lunchTitle: "Lunchpauze",
   lunch:
     "Tussen 12:00 en 13:00 uur is de toegangsdeur gesloten. Voor spoed blijft de praktijk bereikbaar via het telefonisch keuzemenu.",
-  hapName: "Huisartsenpost bij het IJssellandziekenhuis",
+  hapName: "Huisartsenpost IJsselland",
+  hapPlace: "Spoedplein IJsselland, bij het IJsselland Ziekenhuis",
+  hapAddress: "Prins Constantijnweg 2, 2906 ZC Capelle aan den IJssel",
   hapPhoneDisplay: "010 279 92 62",
   hapPhoneTel: "+31102799262",
   hapUrl: "https://www.huisartsenpostenrijnmond.nl",

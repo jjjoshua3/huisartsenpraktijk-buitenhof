@@ -15,12 +15,9 @@ export const Route = createFileRoute("/spoed")({
 function SpoedPage() {
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-4 border-pine">
         <Container className="py-10 md:py-14">
-          <p className="text-sm font-semibold tracking-wide text-signal uppercase">
-            Direct handelen
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl text-ink md:text-5xl">
+          <h1 className="max-w-3xl font-serif text-4xl text-ink md:text-5xl">
             Spoed en buiten openingstijden
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-ink">
@@ -87,16 +84,19 @@ function SpoedPage() {
           </div>
           <div className="md:col-span-8">
             <p className="max-w-2xl text-ink">
-              Buiten openingstijden neemt de huisartsenpost de spoedzorg over. Dat
-              is de huisartsenpost bij het IJssellandziekenhuis, onderdeel van
-              Huisartsenposten Rijnmond.
+              Bel niet het nummer van de praktijk. In de avond, de nacht en het
+              weekend is Huisartsenpraktijk Buitenhof aangesloten bij de
+              huisartsenpost op Spoedplein IJsselland. Dat is het nummer dat u
+              dan belt.
             </p>
-            <p className="mt-5">
-              <a className="font-serif text-4xl text-ink md:text-5xl" href={`tel:${practice.hapPhoneTel}`}>
+            <p className="mt-6">
+              <a className="text-4xl font-extrabold text-signal md:text-5xl" href={`tel:${practice.hapPhoneTel}`}>
                 {practice.hapPhoneDisplay}
               </a>
             </p>
-            <p className="mt-2 text-ink">{practice.hapName}</p>
+            <p className="mt-3 text-xl font-extrabold text-ink">{practice.hapName}</p>
+            <p className="mt-1">{practice.hapPlace}</p>
+            <p className="mt-1">{practice.hapAddress}</p>
             <p className="mt-5">
               <a
                 className="inline-flex min-h-11 items-center font-semibold text-pine underline decoration-pine underline-offset-4"

@@ -18,6 +18,7 @@ import installPageTemplate from "../../scripts/install-page.html?raw";
 import { grokOgIdentity } from "virtual:grok-og-identity";
 import {
   acceptsHtml,
+  appNameFromHost,
   createHeadInjector,
   isDocumentPath,
   isInstallQuery,
@@ -71,7 +72,7 @@ export default async function grokPwaMiddleware(
   const urlWithQuery = path + event.url.search;
 
   if (path === "/__grok/manifest.webmanifest" || path === "/__grok/manifest.json") {
-    return new Response(renderWebManifest(requestHost(event)), {
+    return new Response(renderWebManifest(requestHost(event), grokOgIdentity.site), {
       headers: {
         "content-type": "application/manifest+json; charset=utf-8",
         "cache-control": "no-cache",
@@ -84,9 +85,14 @@ export default async function grokPwaMiddleware(
     isDocumentPath(path) &&
     acceptsHtml(event.req.headers.get("accept"))
   ) {
+    const host = requestHost(event);
+    const hostName = appNameFromHost(host);
+    const siteTitle = String(grokOgIdentity.site?.title ?? "").trim();
+    const name = hostName !== "Grok App" ? hostName : siteTitle || hostName;
     const html = renderInstallPageHtml(installPageTemplate, {
-      host: requestHost(event),
+      host,
       url: urlWithQuery,
+      name,
     });
     return new Response(html, {
       headers: {

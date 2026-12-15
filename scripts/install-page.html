@@ -14,6 +14,17 @@
     <link rel="manifest" href="/__grok/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/__grok/icon-180.png" />
     <link rel="stylesheet" href="/__grok/install/styles.css" />
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --title: #16324a;
+        --white: #16324a;
+      }
+      .add-label {
+        background: #16324a;
+        color: #f3efe6;
+      }
+    </style>
     <script>
       (function () {
         var ua = navigator.userAgent || "";
@@ -93,6 +104,7 @@
 
         <section class="copy">
           <h1>Add {{APP_NAME}} to your&nbsp;Home&nbsp;Screen</h1>
+          <p class="desktop-note">Zet {{APP_NAME}} op het beginscherm. Zo opent de praktijk als een app, met het spoednummer bij de hand.</p>
 
           <div class="steps">
             <p class="step step-tap step-ios27">

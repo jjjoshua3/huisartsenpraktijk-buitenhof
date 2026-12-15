@@ -23,12 +23,9 @@ const extra = [
 function PortalPage() {
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-4 border-pine">
         <Container className="py-10 md:py-14">
-          <p className="text-sm font-semibold tracking-wide text-pine uppercase">
-            Patiëntportaal
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl text-ink md:text-5xl">
+          <h1 className="max-w-3xl font-serif text-4xl text-ink md:text-5xl">
             MijnGezondheid.net
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-ink">
@@ -52,15 +49,15 @@ function PortalPage() {
           <h2 id="stappen" className="font-serif text-3xl text-ink">
             Inloggen in drie stappen
           </h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <ol className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
             {[
               "Open www.mijngezondheid.net op uw telefoon of computer.",
               "Kies inloggen met DigiD. Houd uw gebruikersnaam, wachtwoord en controlecode bij de hand.",
               "Kies wat u wilt doen: afspraak, uitslag, medicatie, vraag of dossier.",
             ].map((step, index) => (
-              <li key={step} className="border border-line bg-paper p-5">
-                <p className="font-serif text-3xl text-pine">0{index + 1}</p>
-                <p className="mt-3 text-ink">{step}</p>
+              <li key={step} className="grid grid-cols-[2.5rem_1fr] gap-3 py-5">
+                <span className="font-extrabold">{index + 1}</span>
+                <span>{step}</span>
               </li>
             ))}
           </ol>

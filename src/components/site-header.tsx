@@ -21,7 +21,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper">
+    <header className="sticky top-0 z-30 border-b-4 border-signal bg-paper text-ink">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 md:px-6">
         <Link
           to="/"
@@ -31,8 +31,13 @@ export function SiteHeader() {
           <img
             src="/media/logo.png"
             alt="Huisartsenpraktijk Buitenhof"
-            className="h-11 w-auto max-w-[210px] sm:h-12 sm:max-w-[260px]"
+            className="hidden h-8 w-auto sm:block"
           />
+          <span className="text-sm leading-tight font-bold sm:hidden">
+            Huisartsenpraktijk
+            <br />
+            Buitenhof
+          </span>
         </Link>
 
         <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Hoofdmenu">
@@ -44,7 +49,7 @@ export function SiteHeader() {
               className="inline-flex min-h-11 items-center px-3 text-ink"
               activeProps={{
                 className:
-                  "inline-flex min-h-11 items-center px-3 font-semibold text-ink underline decoration-pine decoration-2 underline-offset-8",
+                  "inline-flex min-h-11 items-center px-3 font-bold text-ink underline decoration-signal decoration-2 underline-offset-8",
               }}
             >
               {item.label}
@@ -55,13 +60,13 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 lg:ml-3">
           <a
             href={`tel:${practice.phoneTel}`}
-            className="hidden min-h-11 items-center font-semibold text-ink xl:inline-flex"
+            className="hidden min-h-11 items-center font-bold text-ink xl:inline-flex"
           >
             {practice.phoneDisplay}
           </a>
           <Link
             to="/spoed"
-            className="inline-flex min-h-11 items-center bg-signal px-3 font-semibold text-paper transition-colors duration-200 hover:bg-signal-deep sm:px-4"
+            className="inline-flex min-h-11 items-center bg-signal px-3 font-bold text-paper transition-colors duration-200 hover:bg-signal-deep sm:px-4"
           >
             Spoed
           </Link>
@@ -88,7 +93,7 @@ export function SiteHeader() {
             <li>
               <a
                 href={`tel:${practice.phoneTel}`}
-                className="flex min-h-12 items-center border-b border-line font-semibold text-ink"
+                className="flex min-h-12 items-center border-b border-line font-bold text-ink"
               >
                 Bel {practice.phoneDisplay}
               </a>
@@ -101,7 +106,7 @@ export function SiteHeader() {
                   className="flex min-h-12 items-center border-b border-line text-ink"
                   activeProps={{
                     className:
-                      "flex min-h-12 items-center border-b border-line font-semibold text-ink",
+                      "flex min-h-12 items-center border-b border-line font-bold text-ink",
                   }}
                 >
                   {item.label}

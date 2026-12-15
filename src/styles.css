@@ -1,26 +1,24 @@
-@import "@fontsource/newsreader/latin-400.css";
-@import "@fontsource/newsreader/latin-500.css";
-@import "@fontsource/newsreader/latin-600.css";
-@import "@fontsource/source-sans-3/latin-400.css";
-@import "@fontsource/source-sans-3/latin-600.css";
-@import "@fontsource/source-sans-3/latin-700.css";
+@import "@fontsource/familjen-grotesk/latin-400.css";
+@import "@fontsource/familjen-grotesk/latin-500.css";
+@import "@fontsource/familjen-grotesk/latin-600.css";
+@import "@fontsource/familjen-grotesk/latin-700.css";
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3f6f4;
-  --color-surface: #ffffff;
-  --color-ink: #13201b;
-  --color-muted: #2c4038;
-  --color-line: #d3ddd7;
-  --color-pine: #16352d;
-  --color-pine-deep: #0e241e;
-  --color-pine-soft: #e5eeea;
-  --color-signal: #8c1d18;
-  --color-signal-deep: #6e1612;
-  --color-signal-soft: #f8eeec;
-  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
-  --radius-sm: 0.25rem;
+  --color-paper: #f3efe6;
+  --color-surface: #fffcf8;
+  --color-ink: #16324a;
+  --color-muted: #3d5168;
+  --color-line: #ddd4c6;
+  --color-pine: #16324a;
+  --color-pine-deep: #0e2236;
+  --color-pine-soft: #e6eef3;
+  --color-signal: #b42318;
+  --color-signal-deep: #8c1b12;
+  --color-signal-soft: #f8e8e4;
+  --font-sans: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --font-serif: "Familjen Grotesk", "Segoe UI", sans-serif;
+  --font-weight-extrabold: 700;
 }
 
 @layer base {
@@ -42,10 +40,10 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
   button:not(:disabled),
@@ -102,7 +100,7 @@
   background: var(--color-ink);
   color: var(--color-paper);
   padding: 0.75rem 1rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .skip-link:focus {
