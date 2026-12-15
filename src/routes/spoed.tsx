@@ -119,14 +119,28 @@ function SpoedPage() {
           </h2>
           <p className="mt-3 max-w-2xl">
             Een afspraak, een uitslag of herhaalmedicatie regelt u niet via 112
-            en niet via de huisartsenpost. Gebruik MijnGezondheid.net.
+            en niet via de huisartsenpost. Gebruik MijnGezondheid.net. Twijfelt u
+            of een bezoek nodig is, en is er geen levensgevaar, doe dan de
+            openbare zelftriage van Moet ik naar de dokter. Die stuurt uw
+            antwoorden niet naar deze praktijk.
           </p>
-          <Link
-            to="/mijn-gezondheid"
-            className="mt-5 inline-flex min-h-12 items-center bg-pine px-5 font-semibold text-paper"
-          >
-            Naar MijnGezondheid.net
-          </Link>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/mijn-gezondheid"
+              className="inline-flex min-h-12 items-center justify-center bg-pine px-5 font-semibold text-paper"
+            >
+              Naar MijnGezondheid.net
+            </Link>
+            <a
+              href="https://www.moetiknaardedokter.nl/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center justify-center bg-lime px-5 font-bold text-ink"
+            >
+              Moet ik naar de dokter
+              <span className="sr-only"> (opent in een nieuw venster)</span>
+            </a>
+          </div>
         </Container>
       </section>
     </>

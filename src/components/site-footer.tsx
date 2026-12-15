@@ -80,10 +80,24 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/20">
-        <p className="mx-auto w-full max-w-6xl px-4 py-4 md:px-6">
-          Zet geen medische gegevens in een gewone mail of in het contactformulier.
-          Voor vertrouwelijke berichten gebruikt u het Zorgmailportaal, of u belt de praktijk.
-        </p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-end md:justify-between md:px-6">
+          <p className="max-w-2xl">
+            Zet geen medische gegevens in een gewone mail of in het contactformulier.
+            Voor vertrouwelijke berichten gebruikt u het Zorgmailportaal, of u belt de praktijk.
+          </p>
+          <p className="shrink-0">
+            Ontworpen door{" "}
+            <a
+              href="https://jjjoshua3.nl"
+              className="font-bold underline decoration-white/40 underline-offset-4"
+              target="_blank"
+              rel="noreferrer"
+            >
+              jjjoshua3
+              <span className="sr-only"> (opent in een nieuw venster)</span>
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

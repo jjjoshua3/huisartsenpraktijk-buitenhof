@@ -97,6 +97,36 @@ function Home() {
         </Container>
       </section>
 
+      <section className="bg-lime text-ink" aria-labelledby="zelftriage">
+        <Container className="grid items-end gap-8 py-14 md:grid-cols-12 md:py-16">
+          <div className="md:col-span-8">
+            <h2 id="zelftriage" className="max-w-3xl text-4xl font-bold md:text-5xl">
+              Twijfelt u of u naar de dokter moet?
+            </h2>
+            <p className="mt-4 max-w-xl text-xl leading-snug">
+              Op Moet ik naar de dokter beantwoordt u een paar vragen. U krijgt
+              advies: zelf doen, de huisarts bellen, of meteen hulp zoeken.
+            </p>
+            <p className="mt-3 max-w-xl">
+              Dit is de openbare zelftriage. Uw antwoorden komen niet vanzelf bij
+              deze praktijk binnen. Voor een afspraak gebruikt u MijnGezondheid.net
+              of u belt. Bij levensgevaar belt u 112.
+            </p>
+          </div>
+          <div className="md:col-span-4">
+            <a
+              href="https://www.moetiknaardedokter.nl/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-14 items-center bg-pine px-6 text-xl font-bold text-paper"
+            >
+              Start de zelftriage
+              <span className="sr-only"> (opent in een nieuw venster)</span>
+            </a>
+          </div>
+        </Container>
+      </section>
+
       <section aria-label="Bereikbaarheid">
         <Container className="grid gap-3 py-12 md:grid-cols-3 md:py-16">
           <div className="bg-mint px-6 py-8 text-paper">
